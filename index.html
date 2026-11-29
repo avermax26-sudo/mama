@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Мама</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f8fbff; --ink: #14233a; --accent: #2f6fdb; --soft: #6b7a90; --line: #d3e0f2; --card: #e9f1fc;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #0e1727; --ink: #e8eefb; --accent: #7fb0ff; --soft: #93a3bd; --line: #22324d; --card: #152238; }
+}
+:root[data-theme="dark"] { --bg: #0e1727; --ink: #e8eefb; --accent: #7fb0ff; --soft: #93a3bd; --line: #22324d; --card: #152238; }
+html { scroll-behavior: smooth; scroll-padding-top: env(safe-area-inset-top, 0px); }
+*, *::before, *::after { box-sizing: inherit; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 1.02rem; line-height: 1.7; -webkit-font-smoothing: antialiased;
+}
+.progress { position: fixed; left: 0; top: env(safe-area-inset-top, 0px); height: 3px; width: 0; background: var(--accent); z-index: 20; }
+.wrap { max-width: 36rem; margin: 0 auto; padding: 0 1.4rem; }
+.orn { display: flex; align-items: center; justify-content: center; gap: .8rem; margin: 1.4rem auto; color: var(--accent); }
+.orn::before, .orn::after { content: ""; width: 3.2rem; height: 1px; background: currentColor; }
+.orn span, .orn i { display: none; }
+.orn { font-size: 0; }
+.orn::before { margin-right: .2rem; } .orn::after { margin-left: .2rem; }
+.orn b { display: block; width: .5rem; height: .5rem; background: currentColor; transform: rotate(45deg); }
+
+.hero { min-height: 92vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 3rem 1.4rem 2rem; position: relative; background: linear-gradient(180deg, var(--card), var(--bg)); }
+.hero h1 { font-weight: 800; font-size: clamp(3.2rem, 16vw, 5.6rem); letter-spacing: .12em; margin: 0 0 0 .12em; line-height: 1.05; }
+.hero .sub { font-size: 1.1rem; font-weight: 500; margin: .4rem 0 0; color: var(--soft); }
+.hero .meta { margin-top: 2.6rem; font-size: .78rem; letter-spacing: .24em; text-transform: uppercase; color: var(--accent); }
+.hero .scroll { position: absolute; bottom: 1.6rem; width: .8rem; height: .8rem; border-right: 2px solid var(--soft); border-bottom: 2px solid var(--soft); transform: rotate(45deg); animation: bob 2s ease-in-out infinite; opacity: .7; }
+@keyframes bob { 50% { transform: rotate(45deg) translate(4px, 4px); } }
+
+.epigraph { text-align: center; font-style: italic; font-size: 1.28rem; line-height: 1.7; padding: 3rem 0 2rem; }
+.toc { margin: 1rem 0 3rem; padding: 1.4rem 1.2rem; background: var(--card); border-radius: .9rem; }
+.toc h3 { margin: 0 0 .6rem; font-weight: 400; font-size: .78rem; letter-spacing: .24em; text-transform: uppercase; color: var(--accent); text-align: center; }
+.toc ol { list-style: none; margin: 0; padding: 0; }
+.toc a { display: flex; gap: 1rem; align-items: baseline; padding: .55rem .3rem; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+.toc li:last-child a { border-bottom: 0; }
+.toc .tn { width: 2.2rem; color: var(--accent); font-size: .85rem; letter-spacing: .08em; }
+.toc a:active { opacity: .6; }
+
+.chapter { padding: 3.5rem 0 1rem; }
+.chead { text-align: center; margin-bottom: 1.8rem; }
+.chead .num { margin: 0; font-size: .75rem; letter-spacing: .26em; text-transform: uppercase; color: var(--accent); }
+.chead h2 { margin: .35rem 0 0; font-weight: 700; font-size: clamp(1.7rem, 7.2vw, 2.2rem); letter-spacing: -.01em; line-height: 1.2; }
+.chapter p { margin: 0 0 1.15rem; }
+.chapter .label { margin: 2rem 0 .5rem; font-size: .74rem; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); }
+blockquote { margin: 0 0 1.4rem; padding: .9rem 1rem .9rem 1.1rem; border-left: 3px solid var(--accent); background: var(--card); border-radius: 0 .8rem .8rem 0; font-weight: 500; }
+blockquote p { margin: 0; }
+.closing { text-align: center; font-weight: 500; font-size: 1.1rem; }
+.closing p { margin: 0 0 .5rem; }
+
+.end { text-align: center; padding: 5rem 0 3rem; }
+.end .k { font-size: .75rem; letter-spacing: .26em; text-transform: uppercase; color: var(--accent); }
+.end .big { font-weight: 700; font-size: 1.5rem; margin: .6rem 0 .4rem; }
+.end .small { color: var(--soft); font-size: .95rem; margin: 0; }
+.end .moon { margin-top: 3.2rem; font-weight: 500; font-size: 1.1rem; }
+.end .by { color: var(--soft); font-size: .85rem; margin-top: .3rem; }
+
+.js .reveal { opacity: 0; transform: translateY(14px); transition: opacity .8s ease, transform .8s ease; }
+.js .reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .js .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } .hero .scroll { animation: none; } }
+.marquee { margin-bottom: .5rem; }
+.mlabel { margin: 0; padding: 1.6rem 1rem .8rem; text-align: center; font-size: .74rem; letter-spacing: .24em; text-transform: uppercase; color: var(--accent); }
+.mband { overflow: hidden; color: var(--ink); padding: .6rem 0 .9rem; }
+.track { display: flex; width: max-content; animation: scrollx 60s linear infinite; }
+.set { display: flex; flex-shrink: 0; }
+.set span { white-space: nowrap; font-weight: 800; font-size: 1.05rem; letter-spacing: .08em; text-transform: uppercase; padding-left: 1.5rem; display: flex; align-items: center; }
+.set span::after { content: ""; width: .42rem; height: .42rem; margin-left: 1.5rem; background: var(--accent); transform: rotate(45deg); }
+@keyframes scrollx { to { transform: translateX(-50%); } }
+.mband:hover .track, .mband:active .track { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .track { animation: none; width: auto; } .set[aria-hidden] { display: none; } .set { flex-wrap: wrap; justify-content: center; row-gap: .5rem; padding: 0 1rem; } }
+</style>
+</head>
+<body>
+<div class="progress" id="bar"></div>
+
+<header class="hero">
+  <h1>МАМА</h1>
+  <div class="orn"><b></b></div>
+  <p class="sub">Про тебя, которую видел я</p>
+  
+  <div class="scroll" aria-hidden="true"></div>
+</header>
+
+<section class="marquee" aria-label="Мамины фразочки">
+  <p class="mlabel">Мамины фразочки</p>
+  <div class="mband"><div class="track">
+    <div class="set"><span>Хрен через плечо</span><span>Щас как тудакну</span><span>Запнется, да не увидит</span><span>Щас полчасика полежу</span><span>Хрюкни</span><span>Аля улю</span><span>Считаю до трёх</span><span>Я не ору — я просто говорю</span><span>Я щас быстро найду, чем заняться</span><span>Что кушал</span></div>
+    <div class="set" aria-hidden="true"><span>Хрен через плечо</span><span>Щас как тудакну</span><span>Запнется, да не увидит</span><span>Щас полчасика полежу</span><span>Хрюкни</span><span>Аля улю</span><span>Считаю до трёх</span><span>Я не ору — я просто говорю</span><span>Я щас быстро найду, чем заняться</span><span>Что кушал</span></div>
+  </div></div>
+</section>
+
+<main class="wrap">
+  
+
+  <nav class="toc reveal" aria-label="Содержание">
+    <h3>Содержание</h3>
+    <ol>
+<li><a href="#ch1"><span class="tn">I</span><span>Откуда мы</span></a></li>
+<li><a href="#ch2"><span class="tn">II</span><span>А что я помню?</span></a></li>
+<li><a href="#ch3"><span class="tn">III</span><span>Садик</span></a></li>
+<li><a href="#ch4"><span class="tn">IV</span><span>Что ты готовила</span></a></li>
+<li><a href="#ch5"><span class="tn">V</span><span>Чёрная коробочка</span></a></li>
+<li><a href="#ch6"><span class="tn">VI</span><span>Сейчас</span></a></li>
+<li><a href="#ch7"><span class="tn">VII</span><span>Твоими словами</span></a></li>
+<li><a href="#ch8"><span class="tn">·</span><span>Вместо послесловия</span></a></li>
+    </ol>
+  </nav>
+
+<section class="chapter" id="ch1">
+<header class="chead reveal"><p class="num">Глава I</p><h2>Откуда мы</h2><div class="orn"></div></header>
+<p class="reveal">Иногда в разговоре с друзьями и знакомыми я говорю, что у меня три родных земли: мой любимый Тобольск, моя Тюмень, где мы часто бывали по выходным, и мой Уват, который даже написан у меня в паспорте…</p>
+<p class="reveal">Я до сих пор люблю туда ездить. Да, теперь мы ездим в это место не за самыми позитивными эмоциями. Но это по-прежнему твой дом, твоя деревня, твой Уват. Значит, и мой тоже…</p>
+<p class="reveal">Вы с папой не рассказывали, почему переехали именно в Тобольск. Рассказывали, что в зале стоял холодильник и матрас, когда ты только купила квартиру.</p>
+<p class="reveal">Я не помню, какой была первая ночь на этом свете. Но я помню фотографии из роддома, где папа держит меня на руках. Помню фотографию, где я лежу рядом с телефоном-раскладушкой. Каждый раз, когда мы вспоминаем эту фотографию, ты говоришь о том, что у меня был «прыщик на моське», который папа хотел вытереть пальцем, а в ответ Танюша говорила: «Эдик, там же бактерии». Я всегда улыбаюсь, когда вспоминаю об этом.</p>
+<p class="reveal">Наверное, у каждой семьи есть своя точка отсчёта. У нашей это Тобольск: город, где вы с папой начинали обживаться, где я родился и где у меня появились первые воспоминания. Я не выбирал его, но он стал моим.</p>
+<p class="reveal">Я не знаю, почему вы выбрали Тобольск. Может быть, так сложились обстоятельства, а может, это было решение, о котором вы просто не успели мне рассказать. Но я заметил, что места, выбранные почти случайно, часто становятся самыми родными. Не потому, что они лучше других, а потому, что именно в них у человека впервые появляются свои воспоминания, свои улицы и свои запахи.</p>
+<p class="reveal">Когда я спросил тебя, что ты помнишь самое первое, ты написала: «Маленький комочек, только мой… Сморщенное личико с прыщиком у носа». Значит, прыщик был не только на фотографии.</p>
+<p class="reveal">Так всё и началось: с маленького комочка, холодильника посреди зала и города, который ещё только предстояло полюбить.</p>
+</section>
+<section class="chapter" id="ch2">
+<header class="chead reveal"><p class="num">Глава II</p><h2>А что я помню?</h2><div class="orn"></div></header>
+<p class="reveal">Многое из самого начала я не помню. Но кое-что осталось.</p>
+<p class="reveal">Раннее детство вообще странная вещь. Ты не помнишь, как учился ходить или говорить, но помнишь вкус мороженого или цвет комбинезона. Это не события, а обрывки, как кадры из фильма, склеенные не по порядку. Но я люблю эти обрывки. Они единственное, что осталось от времени, когда я ещё не знал, что детство когда-нибудь закончится.</p>
+<p class="reveal">Не знаю почему, но я помню, как вы с Танюшей мыли меня на кухне.</p>
+<p class="reveal">Помню свои ходунки, свой оранжевый комбинезон, свой деревянный стул, за которым провёл не один день рождения.</p>
+<p class="reveal">Помню, как ты носила меня чистить зубы, и я смотрел мультики по утрам в колготках.</p>
+<p class="reveal">Жёлто-синий велосипед, на котором я катался, и мороженое, которое мы ели вместе. Возле «Европы». А потом качались на качелях.</p>
+<p class="reveal">Помню запах твоей шубы, когда ты заходила с мороза. Шуба была серая и пахла зимой, духами и чем-то домашним. Я утыкался в неё носом, и больше мне ничего не хотелось.</p>
+<p class="reveal">Зимой мы ходили к Кремлю, я катался на горках, полз в ледяной чаше и, когда не мог вылезти оттуда, звал тебя. Я часто смотрел на купола нашей «софийки» и поражался их величественности.</p>
+<p class="reveal">Помню, как мы ездили в больницу, когда я засунул детальку «Лего» в нос. Помню даже фразы, связанные с этим днём. «Максим, дуй носом, я тебе вот такую конфету куплю!» и «О, мама, мы же на этой машине в больницу ездили!»</p>
+<p class="reveal">Я плакал, когда мы продавали мой оранжевый велик, несмотря на «сложные» отношения с ним. Я падал с него, злился, не хотел ехать. Но он был у меня очень долго. И за это время стал мне дорог.</p>
+<p class="reveal">Странно, что память хранит именно такие вещи. Не дни рождения и не подарки, а мороженое возле «Европы», качели, запах шубы, обещание конфеты в больнице. Наверное, дети запоминают не события, а ощущение, что рядом есть кто-то свой. И почти в каждой такой картинке, если присмотреться, есть ты.</p>
+</section>
+<section class="chapter" id="ch3">
+<header class="chead reveal"><p class="num">Глава III</p><h2>Садик</h2><div class="orn"></div></header>
+<p class="reveal">Я не хотел оставаться один. Плакал, и меня уводили умыться. А когда я возвращался, тебя уже не было.</p>
+<p class="reveal">Но я знал, что ты вернёшься вечером. Я помню, как ты заглядывала в группу и как я был рад тебя видеть. А потом мы шли домой. И до сих пор ты у меня спрашиваешь «Что кушал?»…</p>
+<p class="reveal">Сейчас, когда я вспоминаю то время, мне кажется, что плакал я не из-за садика, а из-за расставания, хотя такого слова я тогда не знал. В детстве мир заканчивается там, где заканчиваются руки мамы, а всё остальное неизвестно. Тебе, наверное, было непросто уходить, зная, что в группе остался плачущий ребёнок. Но ты уходила, потому что нужно было идти дальше. Я думаю, в этом тоже была забота. Не всегда любовь звучит как «останься». Иногда она звучит как «я вернусь».</p>
+<p class="reveal">Ты потом рассказывала, что сначала я плакал от стресса, что мама оставила меня и ушла, а потом это стало ритуалом. «Ты же помнишь, как каждое утро стоял у окна и махал мне рукой?»</p>
+<p class="reveal">В садике давали гороховую кашу. Я её не ел, но, как ты говоришь, всегда узнавал по запаху.</p>
+<p class="reveal">Кашу я тогда так и не съел, зато выучил другое: утром отпускать, а вечером ждать. Маленький мальчик у окна, который каждый день машет рукой, ещё не знает, что это и есть доверие. Он просто знает, что мама вернётся. И ты возвращалась.</p>
+</section>
+<section class="chapter" id="ch4">
+<header class="chead reveal"><p class="num">Глава IV</p><h2>Что ты готовила</h2><div class="orn"></div></header>
+<p class="reveal">Ты всегда спрашивала у меня, что мы будем кушать сегодня. А я обычно говорил: «Не знаю». Но я был рад всему, что ты готовила.</p>
+<p class="reveal">Сейчас я понимаю, что этот вопрос был не про еду. Это был твой способ узнать, как у меня дела, как прошёл день и чего мне хочется. Ты готовила, а я принимал это как должное, так же, как принимал тепло в доме зимой или свет на кухне вечером. Только став старше, понимаешь, сколько заботы помещается в обычное «что тебе приготовить».</p>
+<p class="reveal">У каждого человека есть вкус, который возвращает его домой. Необязательно любимое блюдо. Иногда это просто запах кухни, в которой кто-то ждёт. Сейчас я живу в другом городе и иногда ловлю себя на том, что стою перед открытым холодильником и не знаю, чего хочу. Тогда я понимаю, что мне не хватает не еды, а вопроса: «Что мы будем кушать сегодня?»</p>
+<p class="reveal">Поэтому, мам, когда я звоню и спрашиваю, что ты сегодня готовила, на самом деле я спрашиваю совсем о другом. Думаю, ты это знаешь.</p>
+</section>
+<section class="chapter" id="ch5">
+<header class="chead reveal"><p class="num">Глава V</p><h2>Чёрная коробочка</h2><div class="orn"></div></header>
+<p class="reveal">Танюша — твоя мама, моя бабушка, и в нашей жизни она значила больше, чем обычно значат бабушки. Да и никогда не называл я её бабушкой. Ну какая она бабушка? Прекрасная женщина в самом расцвете сил.</p>
+<p class="reveal">Я всегда восхищался ею. Она была очень красиво одета, от неё всегда пахло духами. Когда я дома, иногда беру эту чёрную коробочку «Гуччи», открываю и вдыхаю аромат этих духов… Не выбрасывай эту коробочку.</p>
+<p class="reveal">Она оказывалась рядом именно тогда, когда мне было нужно. Были дни, когда я не хотел ехать домой на автобусе. Ты говорила звонить и договариваться с Танюшей. И я всегда знал, какой будет ответ.</p>
+<p class="reveal">Мне кажется, именно тогда я впервые увидел, как выглядит семья. Две женщины, одна из которых помогает другой быть мамой, а другая делает вид, что уже всё умеет. Ты была и дочерью, и мамой одновременно. Это очень непросто, и ты справлялась.</p>
+<p class="reveal">И… мне её очень не хватает. Я не могу вспоминать про неё без слёз. Я часто думаю о том, что она бы сказала о моих победах. Я бы так хотел с ней поговорить сейчас — когда стал старше. Она всегда говорила, что поедет учиться вместе со мной. И всегда именно про Тюмень… словно знала, как оно будет.</p>
+<p class="reveal">Я часто ругаю себя за то, что, когда мы были у неё в гостях, я сидел в телефоне, а не разговаривал с вами. Конечно, я был маленький, и мне было интереснее там.</p>
+<p class="reveal">Иногда ты говоришь, что Арина её, наверное, не помнит. Помнит. И я помню. Конечно, не так, как ты, ведь она была твоей мамой, твоим самым близким и родным человеком. Твоей «лучшей подругой». Я тоже многого не помню, но всегда, когда думаю о ней, вспоминаю свой сине-бело-красный костюмчик, бутерброд с плавленым сыром и чёрным хлебушком, творожок утром, который был посыпан сахаром так, как мне надо. Помню, как слопал горбушу, которую она сварила, помню эти слипшиеся леденцы из холодильника, которые были самыми вкусными конфетами в мире. Казалось бы, мелочи, но ведь это самое главное… Мелкая, наверное, помнит про блинчики с мясом, про то, как открывала «Киндер» у Танюши на кухне, помнит фотку, где она, маленькая, сидит на подоконнике с «фигушками» на голове.</p>
+<p class="reveal">Сейчас я понимаю, сколько в ней было силы. Наверное, это самый сильный человек в моей жизни… Про её болезнь я узнал от папы. Он не особо выбирал слово: «Бабушка скоро умрёт»… Ещё что-то говорил, но я его уже не слушал…</p>
+<p class="reveal">Мы переехали к ней, когда ей уже было невыносимо. Помню, как за пару дней «до» ты повела меня к ней в спальню и говорила: «Мама, это Максим»… а она задала мне всего один вопрос: «Бабушку любишь?» Я просто кивнул и обнял её, потому что не знал, что сказать ещё.</p>
+<p class="reveal">Я думаю, это очень страшно. Когда от тебя уходит твой самый близкий человек, твоя мама…</p>
+<blockquote class="reveal"><p>Мам, ты очень сильная и ты большая молодец. Я знаю, что бывает тяжело, но у тебя есть мы, и мы всегда тебе поможем.</p></blockquote>
+<p class="reveal">Хорошо, что у тебя была она. Хорошо, что она была у меня.</p>
+</section>
+<section class="chapter" id="ch6">
+<header class="chead reveal"><p class="num">Глава VI</p><h2>Сейчас</h2><div class="orn"></div></header>
+<p class="reveal">В детстве я знал, что ты вернёшься вечером. Всё приходит с возрастом. Сейчас мне гораздо труднее: я не могу просто подойти и о чём-то тебя спросить, потому что ты далеко.</p>
+<p class="reveal">Расстояние меняет многое. Раньше, чтобы услышать твой голос, достаточно было выйти из комнаты. Теперь он приходит через телефон: чуть позже, чуть тише. Я стараюсь слушать внимательнее, чем раньше.</p>
+<p class="reveal">Взрослеть — это значит учиться разговаривать с родителями по-другому. Раньше ты была рядом всегда, и я воспринимал это как фон. Теперь каждое «как дела» — отдельный звонок, отдельное усилие. И, как ни странно, именно сейчас я стал по-настоящему слушать, что ты говоришь. Не только слова, но и интонацию, паузы и то, о чём ты молчишь.</p>
+<p class="reveal">Да, я часто не слушаю тебя и делаю по-своему. Иногда правильно, а иногда нет. За эти почти три месяца в университете и в Тюмени я ни разу не пожалел о своём выборе. Ни разу не думал о том, чтобы свалить побыстрее отсюда. И всё это моё решение, которое ты в итоге поддержала. И спасибо тебе за это.</p>
+</section>
+<section class="chapter" id="ch7">
+<header class="chead reveal"><p class="num">Глава VII</p><h2>Твоими словами</h2><div class="orn"></div></header>
+<p class="reveal">Я попросил тебя ответить на несколько вопросов. Эта глава твоя.</p>
+<p class="label reveal">КАКОЙ ТЫ БЫЛА ДО МОЕГО РОЖДЕНИЯ</p>
+<blockquote class="reveal"><p>Дурой ответственной. Мечтала, что моя семья будет с годами расти… А я всё умею, у меня руки растут оттуда, откуда надо: шить, вязать, плести макраме, печь, даже коров доить я умею.</p></blockquote>
+<p class="label reveal">ЧТО ДЛЯ ТЕБЯ ЗНАЧИЛ Я</p>
+<blockquote class="reveal"><p>Самый любимый мужчина в моей жизни. После твоего рождения я не понимала, как я жила без тебя. Ты даже маленький всегда говорил «што», а не «че». «А это што, а это што, а почему…» Жаль, у твоей сестры этого нет. Единственное, о чём я жалею, это о том, что, когда ты родился, я очень рано вышла на работу. Но так жизнь сложилась.</p></blockquote>
+<p class="reveal">Да, я был вежливым мальчиком: говорил «што», а не «че».</p>
+<p class="label reveal">САМОЕ ПЕРВОЕ ВОСПОМИНАНИЕ</p>
+<blockquote class="reveal"><p>Маленький комочек, только мой… Сморщенное личико с прыщиком у носа. Их много. Каждый день запоминается по-своему. Жизнь меняется, меняешься ты, я…</p></blockquote>
+<p class="label reveal">ЧТО ТЫ ХРАНИШЬ</p>
+<blockquote class="reveal"><p>Бирка с ручки, клочок волос, много вещей, даже ползунки и пелёнки. Я их берегу для моих внуков. И твои творения: рисунки, открытки, портрет мамы…</p></blockquote>
+<p class="label reveal">О ТАНЮШЕ</p>
+<blockquote class="reveal"><p>Танюша самая лучшая мама.</p></blockquote>
+<p class="label reveal">ЧЕМ ТЫ ГОРДИШЬСЯ</p>
+<blockquote class="reveal"><p>Тем, что ваша мама я. Ну и как человек вроде неплохая… Хотя не все так думают.</p></blockquote>
+<p class="label reveal">ЧТО ДЛЯ ТЕБЯ ЗНАЧИТ БЫТЬ МАМОЙ</p>
+<blockquote class="reveal"><p>Любить своих деточек безусловно. Очень часто бывают сомнения, всё ли я делаю правильно. А может, надо было настоять на нефтегазовом деле или поддержать истфак? А может, надо было промолчать, а не орать, и много ещё чего.</p></blockquote>
+<p class="label reveal">ЧТО ТЫ ХОЧЕШЬ МНЕ ПОЖЕЛАТЬ</p>
+<blockquote class="reveal"><p>Самое главное в жизни, сынок, семья. Люди, которые рядом с тобой. Я желаю тебе сделать правильный выбор. А в остальном очень помогает фраза, которую мне однажды сказали: «Ставь цель и достигай!»</p></blockquote>
+<blockquote class="reveal"><p><b>Люблю вас до луны и обратно.</b></p></blockquote>
+</section>
+<section class="chapter" id="ch8">
+<header class="chead reveal"><h2>Вместо послесловия</h2><div class="orn"></div></header>
+<p class="reveal">Мы почему-то чаще всего говорим самые важные слова маме мысленно, а вслух это обычно: «Мама, я занят», «Мам, я перезвоню». И только с возрастом начинаешь понимать, сколько вещей мама делала тихо, а нам это даже не казалось подвигом. Она понимает, что ты любишь. По одному «алё» может догадаться, что у тебя что-то не так. Переживает, пока ты доедешь. Если тебе больно, ей ещё больнее, если ты счастлив, то мамино сердце спокойно. Мама сама могла быть уставшей, расстроенной, больной, но первым делом она спрашивала у тебя: «Как дела, сынок?». И ты привыкаешь к её голосу, к её советам, к её сообщениям. К тому, что где-то есть человек, который всегда на твоей стороне. А потом вдруг понимаешь, что это и было одно из самых больших везений в твоей жизни.</p>
+<p class="reveal">Я, может, не умею показывать, как сильно люблю и ценю тебя, могу спорить, могу раздражаться, могу вовремя не сказать спасибо, но знай одну вещь. Ты для меня намного больше, чем я могу выразить это словами. Ты мой дом, моя опора, моё детство. Ты мой самый родной человек. И если когда-нибудь мне дадут право прожить жизнь ещё раз, я не попрошу ни больше денег, ни удачи, ни другой судьбы. Я попрошу лишь об одном: чтобы моей мамой снова была ты.</p>
+<div class="orn reveal"></div><div class="closing reveal"><p>Спасибо, что родилась.</p><p>Спасибо, что дождалась именно меня.</p><p>Из всех лучших мам в мире мне досталась самая лучшая.</p><p>Я тебя люблю, мам.</p></div>
+</section>
+
+  <footer class="end">
+    <div class="orn reveal"><b></b></div>
+    <p class="k reveal">Конец первой части</p>
+    <p class="big reveal">Продолжение следует…</p>
+    <p class="small reveal">Ещё столько историй, которые мы не успели рассказать.</p>
+    <p class="moon reveal">Люблю вас до луны и обратно.</p>
+    <p class="by reveal">— мама</p>
+  </footer>
+</main>
+
+<script>
+document.documentElement.classList.add("js");
+(function () {
+  // every ornament gets its diamond
+  document.querySelectorAll(".orn").forEach(function (o) {
+    if (!o.querySelector("b")) o.appendChild(document.createElement("b"));
+  });
+  var bar = document.getElementById("bar");
+  function onScroll() {
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = (h > 0 ? Math.min(100, window.scrollY / h * 100) : 0) + "%";
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+  var els = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.05 });
+    els.forEach(function (el) { io.observe(el); });
+  } else {
+    els.forEach(function (el) { el.classList.add("in"); });
+  }
+})();
+</script>
+</body>
+</html>
